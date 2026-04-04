@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Key 1 lần</title>
+    <script>
+        // Danh sách key đã tạo sẵn
+        const keys = [
+            "SDTc47YUb8EIMpWd",
+            "7D5fH4GzBK3s91Cw",
+            "eqsvctL45KVTW0yN",
+            "b5rewM0ANXaHxZuc",
+            "r2Zj7UpE0WN1aP6k",
+            "mvr71gKhlLjNPiWO",
+            "9aUQthFOepyEnX3V",
+            "ACc6N3t0sYX8wi2T",
+            "r1ABG0jJnRiuvx5b",
+            "DbKMLPVwyvAoRTcF"
+        ];
+
+        // Chọn ngẫu nhiên 1 key
+        function getRandomKey() {
+            const index = Math.floor(Math.random() * keys.length);
+            return keys[index];
+        }
+
+        window.onload = function() {
+            let key = getRandomKey();
+            document.getElementById("keyDisplay").textContent = key;
+
+            // Xoá key sau 5 giây
+            setTimeout(() => {
+                document.getElementById("keyDisplay").textContent = "Key đã hết hạn!";
+            }, 5000);
+        }
+    </script>
+</head>
+<body>
+    <h1>Key của bạn (dùng 1 lần):</h1>
+    <p id="keyDisplay" style="font-size: 24px; font-weight: bold;"></p>
+</body>
+</html>
